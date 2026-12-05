@@ -34,7 +34,7 @@ namespace Polyclinic
                         Pause();
                         break;
                     case "3":
-                        Console.WriteLine("Поки не зроблено.");
+                        Console.WriteLine("Поки не зроблено");
                         Pause();
                         break;
                     case "0":
