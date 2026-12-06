@@ -34,7 +34,7 @@ namespace Polyclinic
                         Pause();
                         break;
                     case "3":
-                        Console.WriteLine("Поки не зроблено");
+                        ShowWorkloadTable();
                         Pause();
                         break;
                     case "0":
@@ -89,6 +89,61 @@ namespace Polyclinic
                 double cost = baseFee + hours * ratePerHour;
                 Console.WriteLine($"{hours,18:F2} | {cost,16:F2}");
             }
+        }
+        static void ShowWorkloadTable()
+        {
+            Console.Write("Введіть кількість рядків (наприклад, днів): ");
+            if (!int.TryParse(Console.ReadLine(), out int rows) || rows <= 0)
+            {
+                Console.WriteLine("Помилка: кількість рядків має бути додатним цілим числом.");
+                return;
+            }
+
+            Console.Write("Введіть кількість стовпців (наприклад, змін/лікарів): ");
+            if (!int.TryParse(Console.ReadLine(), out int cols) || cols <= 0)
+            {
+                Console.WriteLine("Помилка: кількість стовпців має бути додатним цілим числом.");
+                return;
+            }
+
+            const int colWidth = 10;
+            const int firstColWidth = 12;
+            int[] colSums = new int[cols];
+            int totalSum = 0;
+
+            Console.WriteLine("=== Таблиця навантаження (пропущені талони) ===");
+            Console.Write($"{"Рядок\\Стовп",-firstColWidth}");
+            for (int c = 1; c <= cols; c++)
+            {
+                Console.Write($"{$"Стовп {c}",colWidth}");
+            }
+            Console.WriteLine($"{"Разом",colWidth}");
+            Console.WriteLine(new string('-', firstColWidth + (cols + 1) * colWidth));
+
+            for (int r = 1; r <= rows; r++)
+            {
+                int rowSum = 0;
+                Console.Write($"{$"Рядок {r}",-firstColWidth}");
+
+                for (int c = 1; c <= cols; c++)
+                {
+                    int value = (r + c) % 5;
+                    rowSum += value;
+                    colSums[c - 1] += value;
+                    Console.Write($"{value,colWidth}");
+                }
+
+                totalSum += rowSum;
+                Console.WriteLine($"{rowSum,colWidth}");
+            }
+
+            Console.WriteLine(new string('-', firstColWidth + (cols + 1) * colWidth));
+            Console.Write($"{"Разом",-firstColWidth}");
+            for (int c = 0; c < cols; c++)
+            {
+                Console.Write($"{colSums[c],colWidth}");
+            }
+            Console.WriteLine($"{totalSum,colWidth}");
         }
     }
 
