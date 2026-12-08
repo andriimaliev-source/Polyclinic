@@ -30,11 +30,11 @@ namespace Polyclinic
                         Pause();
                         break;
                     case "2":
-                        ShowCostTable();
+                        RunCostTable();
                         Pause();
                         break;
                     case "3":
-                        ShowWorkloadTable();
+                        RunWorkloadTable();
                         Pause();
                         break;
                     case "0":
@@ -55,6 +55,7 @@ namespace Polyclinic
             Console.ReadKey(true);
             Console.Clear();
         }
+
         static void ShowAbout()
         {
             Console.WriteLine("=== Довідка: Поліклініка (Варіант 18) ===");
@@ -71,80 +72,6 @@ namespace Polyclinic
             Console.WriteLine(" - чи прийшов пацієнт : bool");
         }
 
-        static void ShowCostTable()
-        {
-            double fromHours = 0.5;
-            double stepHours = 0.5;
-            int rowsCount = 8; 
-            double baseFee = 150.0;
-            double ratePerHour = 300.0;
-
-            Console.WriteLine("=== Табулювання вартості прийому ===");
-            Console.WriteLine($"{"Тривалість (год)",18} | {"Вартість (грн)",16}");
-            Console.WriteLine(new string('-', 37));
-
-            for (int i = 0; i < rowsCount; i++)
-            {
-                double hours = fromHours + i * stepHours;
-                double cost = baseFee + hours * ratePerHour;
-                Console.WriteLine($"{hours,18:F2} | {cost,16:F2}");
-            }
-        }
-        static void ShowWorkloadTable()
-        {
-            Console.Write("Введіть кількість рядків (наприклад, днів): ");
-            if (!int.TryParse(Console.ReadLine(), out int rows) || rows <= 0)
-            {
-                Console.WriteLine("Помилка: кількість рядків має бути додатним цілим числом.");
-                return;
-            }
-
-            Console.Write("Введіть кількість стовпців (наприклад, змін/лікарів): ");
-            if (!int.TryParse(Console.ReadLine(), out int cols) || cols <= 0)
-            {
-                Console.WriteLine("Помилка: кількість стовпців має бути додатним цілим числом.");
-                return;
-            }
-
-            const int colWidth = 10;
-            const int firstColWidth = 12;
-            int[] colSums = new int[cols];
-            int totalSum = 0;
-
-            Console.WriteLine("=== Таблиця навантаження (пропущені талони) ===");
-            Console.Write($"{"Рядок\\Стовп",-firstColWidth}");
-            for (int c = 1; c <= cols; c++)
-            {
-                Console.Write($"{$"Стовп {c}",colWidth}");
-            }
-            Console.WriteLine($"{"Разом",colWidth}");
-            Console.WriteLine(new string('-', firstColWidth + (cols + 1) * colWidth));
-
-            for (int r = 1; r <= rows; r++)
-            {
-                int rowSum = 0;
-                Console.Write($"{$"Рядок {r}",-firstColWidth}");
-
-                for (int c = 1; c <= cols; c++)
-                {
-                    int value = (r + c) % 5;
-                    rowSum += value;
-                    colSums[c - 1] += value;
-                    Console.Write($"{value,colWidth}");
-                }
-
-                totalSum += rowSum;
-                Console.WriteLine($"{rowSum,colWidth}");
-            }
-
-            Console.WriteLine(new string('-', firstColWidth + (cols + 1) * colWidth));
-            Console.Write($"{"Разом",-firstColWidth}");
-            for (int c = 0; c < cols; c++)
-            {
-                Console.Write($"{colSums[c],colWidth}");
-            }
-            Console.WriteLine($"{totalSum,colWidth}");
-        }
         static int ReadInt(string prompt, int min, int max)
         {
             while (true)
@@ -195,6 +122,80 @@ namespace Polyclinic
         {
             return baseFee + hours * ratePerHour;
         }
-    }
 
+        static void PrintCostTable(double from, double to, double step)
+        {
+            const double baseFee = 150.0;
+            const double ratePerHour = 300.0;
+
+            Console.WriteLine("=== Табулювання вартості прийому ===");
+            Console.WriteLine($"{"Тривалість (год)",18} | {"Вартість (грн)",16}");
+            Console.WriteLine(new string('-', 37));
+
+            for (double hours = from; hours <= to + 1e-9; hours += step)
+            {
+                double cost = CalculateCost(hours, ratePerHour, baseFee);
+                Console.WriteLine($"{hours,18:F2} | {cost,16:F2}");
+            }
+        }
+
+        static void RunCostTable()
+        {
+            double from = ReadDouble("Введіть початок тривалості (год, 0..24): ", 0.0, 24.0);
+            double to = ReadDouble("Введіть кінець тривалості (год, 0..24): ", from, 24.0);
+            double step = ReadDouble("Введіть крок (год, 0.05..10): ", 0.05, 10.0);
+            Console.WriteLine();
+            PrintCostTable(from, to, step);
+        }
+
+        static void PrintWorkloadTable(int rows, int cols)
+        {
+            const int colWidth = 10;
+            const int firstColWidth = 12;
+            int[] colSums = new int[cols];
+            int totalSum = 0;
+
+            Console.WriteLine("=== Таблиця навантаження (пропущені талони) ===");
+            Console.Write($"{"Рядок\\Стовп",-firstColWidth}");
+            for (int c = 1; c <= cols; c++)
+            {
+                Console.Write($"{$"Стовп {c}",colWidth}");
+            }
+            Console.WriteLine($"{"Разом",colWidth}");
+            Console.WriteLine(new string('-', firstColWidth + (cols + 1) * colWidth));
+
+            for (int r = 1; r <= rows; r++)
+            {
+                int rowSum = 0;
+                Console.Write($"{$"Рядок {r}",-firstColWidth}");
+
+                for (int c = 1; c <= cols; c++)
+                {
+                    int value = (r + c) % 5;
+                    rowSum += value;
+                    colSums[c - 1] += value;
+                    Console.Write($"{value,colWidth}");
+                }
+
+                totalSum += rowSum;
+                Console.WriteLine($"{rowSum,colWidth}");
+            }
+
+            Console.WriteLine(new string('-', firstColWidth + (cols + 1) * colWidth));
+            Console.Write($"{"Разом",-firstColWidth}");
+            for (int c = 0; c < cols; c++)
+            {
+                Console.Write($"{colSums[c],colWidth}");
+            }
+            Console.WriteLine($"{totalSum,colWidth}");
+        }
+
+        static void RunWorkloadTable()
+        {
+            int rows = ReadInt("Введіть кількість рядків (1..31): ", 1, 31);
+            int cols = ReadInt("Введіть кількість стовпців (1..20): ", 1, 20);
+            Console.WriteLine();
+            PrintWorkloadTable(rows, cols);
+        }
+    }
 }
