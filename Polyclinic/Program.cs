@@ -186,5 +186,100 @@ namespace Polyclinic
             Console.WriteLine();
             PrintWorkloadTable(rows, cols);
         }
+
+        static void AddValue(double[] values, ref int count, double newValue)
+        {
+            if (count >= values.Length)
+            {
+                Console.WriteLine("Помилка: масив заповнений, місця більше немає.");
+                return;
+            }
+
+            values[count] = newValue;
+            count++;
+        }
+
+        static void PrintValuesTable(double[] values, int count)
+        {
+            if (count <= 0)
+            {
+                Console.WriteLine("Масив порожній.");
+                return;
+            }
+
+            Console.WriteLine($"{"№",4} | {"Значення",14}");
+            Console.WriteLine(new string('-', 21));
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine($"{i + 1,4} | {values[i],14:F2}");
+            }
+        }
+
+        static void FindMaxValue(double[] values, int count, out double maxValue, out int maxNumber)
+        {
+            if (count <= 0)
+            {
+                maxValue = 0.0;
+                maxNumber = 0;
+                return;
+            }
+
+            maxValue = values[0];
+            maxNumber = 1;
+            for (int i = 1; i < count; i++)
+            {
+                if (values[i] > maxValue)
+                {
+                    maxValue = values[i];
+                    maxNumber = i + 1;
+                }
+            }
+        }
+
+        static void RemoveAt(double[] values, ref int count, int number)
+        {
+            if (number < 1 || number > count)
+            {
+                Console.WriteLine("Помилка: неправильний номер елемента. Змін не внесено.");
+                return;
+            }
+
+            int index = number - 1;
+            for (int i = index; i < count - 1; i++)
+            {
+                values[i] = values[i + 1];
+            }
+
+            count--;
+            values[count] = 0.0;
+        }
+
+        static void TryChangeInt(int number)
+        {
+            number += 100;
+        }
+
+        static void ChangeFirstArrayElement(double[] values, int count, double newFirst)
+        {
+            if (count > 0)
+            {
+                values[0] = newFirst;
+            }
+        }
+
+        static void RunValueVsReferenceDemo()
+        {
+            int sampleInt = 25;
+            double[] sampleArr = { 120.0, 240.0, 360.0 };
+
+            Console.WriteLine("=== Дослід: значимий тип (int без ref) vs елемент масиву ===");
+            Console.WriteLine($"До виклику: sampleInt = {sampleInt}, sampleArr[0] = {sampleArr[0]:F2}");
+
+            TryChangeInt(sampleInt);
+            ChangeFirstArrayElement(sampleArr, sampleArr.Length, 999.0);
+
+            Console.WriteLine($"Після виклику: sampleInt = {sampleInt}, sampleArr[0] = {sampleArr[0]:F2}");
+            Console.WriteLine("Пояснення: int передається копією (зміна всередині методу не виходить назовні), а масив передається посиланням (зміна елемента зберігається).");
+        }
     }
 }
