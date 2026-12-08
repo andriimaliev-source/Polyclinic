@@ -13,40 +13,29 @@ namespace Polyclinic
             bool running = true;
             while (running)
             {
-                Console.WriteLine("=== Поліклініка ===");
-                Console.WriteLine("1 - довідка");
-                Console.WriteLine("2 - табулювання вартості прийому");
-                Console.WriteLine("3 - таблиця навантаження по днях");
-                Console.WriteLine("0 - вихід");
-                Console.Write("Ваш вибір: ");
-
+                ShowMenu();
                 string choice = Console.ReadLine();
                 Console.WriteLine();
 
                 switch (choice)
                 {
-                    case "1":
-                        ShowAbout();
-                        Pause();
-                        break;
-                    case "2":
-                        RunCostTable();
-                        Pause();
-                        break;
-                    case "3":
-                        RunWorkloadTable();
-                        Pause();
-                        break;
-                    case "0":
-                        running = false;
-                        Console.WriteLine("До побачення.");
-                        break;
-                    default:
-                        Console.WriteLine("Немає такого пункту. Спробуйте ще раз.");
-                        Pause();
-                        break;
+                    case "1": ShowAbout(); Pause(); break;
+                    case "2": RunCostTable(); Pause(); break;
+                    case "3": RunWorkloadTable(); Pause(); break;
+                    case "0": running = false; Console.WriteLine("До побачення."); break;
+                    default: Console.WriteLine("Немає такого пункту. Спробуйте ще раз."); Pause(); break;
                 }
             }
+        }
+
+        static void ShowMenu()
+        {
+            Console.WriteLine("=== Поліклініка ===");
+            Console.WriteLine("1 - довідка");
+            Console.WriteLine("2 - табулювання вартості прийому");
+            Console.WriteLine("3 - таблиця навантаження по днях");
+            Console.WriteLine("0 - вихід");
+            Console.Write("Ваш вибір: ");
         }
 
         static void Pause()
