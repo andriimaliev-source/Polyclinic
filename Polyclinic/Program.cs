@@ -17,17 +17,7 @@ namespace Polyclinic
             bool running = true;
             while (running)
             {
-                Console.WriteLine("=== Поліклініка ===");
-                Console.WriteLine("1 - довідка");
-                Console.WriteLine("2 - табулювання вартості прийому");
-                Console.WriteLine("3 - таблиця навантаження по днях");
-                Console.WriteLine("4 - додати значення");
-                Console.WriteLine("5 - видалити за номером");
-                Console.WriteLine("6 - показати статистику");
-                Console.WriteLine("7 - дослід значимого та посилального типів");
-                Console.WriteLine("0 - вихід");
-                Console.Write("Ваш вибір: ");
-
+                ShowMenu();
                 string choice = Console.ReadLine();
                 Console.WriteLine();
 
@@ -44,6 +34,20 @@ namespace Polyclinic
                     default: Console.WriteLine("Немає такого пункту. Спробуйте ще раз."); Pause(); break;
                 }
             }
+        }
+
+        static void ShowMenu()
+        {
+            Console.WriteLine("=== Поліклініка ===");
+            Console.WriteLine("1 - довідка");
+            Console.WriteLine("2 - табулювання вартості прийому");
+            Console.WriteLine("3 - таблиця навантаження по днях");
+            Console.WriteLine("4 - додати значення");
+            Console.WriteLine("5 - видалити за номером");
+            Console.WriteLine("6 - показати статистику");
+            Console.WriteLine("7 - дослід значимого та посилального типів");
+            Console.WriteLine("0 - вихід");
+            Console.Write("Ваш вибір: ");
         }
 
         static void Pause()
