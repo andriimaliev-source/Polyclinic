@@ -5,6 +5,7 @@ namespace Polyclinic
 {
     internal class Program
     {
+        // Головний метод програми містить виклики методів
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -36,6 +37,7 @@ namespace Polyclinic
             }
         }
 
+        // Виведення пунктів головного меню на екран
         static void ShowMenu()
         {
             Console.WriteLine("=== Поліклініка ===");
@@ -50,6 +52,7 @@ namespace Polyclinic
             Console.Write("Ваш вибір: ");
         }
 
+        // Пауза та очищення екрана консолі перед поверненням до меню
         static void Pause()
         {
             Console.WriteLine("\nНатисніть будь-яку клавішу...");
@@ -57,6 +60,7 @@ namespace Polyclinic
             Console.Clear();
         }
 
+        // Виведення довідкової інформації про варіант 18 («Поліклініка»)
         static void ShowAbout()
         {
             Console.WriteLine("=== Довідка: Поліклініка (Варіант 18) ===");
@@ -73,6 +77,7 @@ namespace Polyclinic
             Console.WriteLine(" - чи прийшов пацієнт : bool");
         }
 
+        // Безпечне зчитування цілого числа в заданому діапазоні [min; max]
         static int ReadInt(string prompt, int min, int max)
         {
             while (true)
@@ -96,6 +101,7 @@ namespace Polyclinic
             }
         }
 
+        // Безпечне зчитування дробового числа в заданому діапазоні [min; max]
         static double ReadDouble(string prompt, double min, double max)
         {
             while (true)
@@ -119,11 +125,13 @@ namespace Polyclinic
             }
         }
 
+        // Чистий розрахунковий метод обчислення вартості прийому
         static double CalculateCost(double hours, double ratePerHour, double baseFee)
         {
             return baseFee + hours * ratePerHour;
         }
 
+        // Виведення таблиці табулювання вартості прийому
         static void PrintCostTable(double from, double to, double step)
         {
             const double baseFee = 150.0;
@@ -140,6 +148,7 @@ namespace Polyclinic
             }
         }
 
+        // Зчитування параметрів та запуск табулювання вартості прийому
         static void RunCostTable()
         {
             double from = ReadDouble("Введіть початок тривалості (год, 0..24): ", 0.0, 24.0);
@@ -149,6 +158,7 @@ namespace Polyclinic
             PrintCostTable(from, to, step);
         }
 
+        // Виведення двовимірної таблиці навантаження (пропущені талони) з підсумками
         static void PrintWorkloadTable(int rows, int cols)
         {
             const int colWidth = 10;
@@ -191,6 +201,7 @@ namespace Polyclinic
             Console.WriteLine($"{totalSum,colWidth}");
         }
 
+        // Зчитування розмірів та запуск виведення таблиці навантаження
         static void RunWorkloadTable()
         {
             int rows = ReadInt("Введіть кількість рядків (1..31): ", 1, 31);
@@ -199,6 +210,7 @@ namespace Polyclinic
             PrintWorkloadTable(rows, cols);
         }
 
+        // Додавання нового значення в масив із передаванням лічильника через ref
         static void AddValue(double[] values, ref int count, double newValue)
         {
             if (count >= values.Length)
@@ -211,6 +223,7 @@ namespace Polyclinic
             count++;
         }
 
+        // Виведення заповненої частини масиву до count у вигляді таблиці з номерами
         static void PrintValuesTable(double[] values, int count)
         {
             if (count <= 0)
@@ -227,6 +240,7 @@ namespace Polyclinic
             }
         }
 
+        // Пошук найбільшого значення та його номера з поверненням двох результатів через out
         static void FindMaxValue(double[] values, int count, out double maxValue, out int maxNumber)
         {
             if (count <= 0)
@@ -248,6 +262,7 @@ namespace Polyclinic
             }
         }
 
+        // Видалення елемента за номером (1..count) зі зсувом решти елементів вліво та зменшенням count через ref
         static void RemoveAt(double[] values, ref int count, int number)
         {
             if (number < 1 || number > count)
@@ -266,6 +281,7 @@ namespace Polyclinic
             values[count] = 0.0;
         }
 
+        // додати значення
         static void RunAddValue(double[] values, ref int count)
         {
             double val = ReadDouble("Введіть вартість прийому (грн, 0..100000): ", 0.0, 100000.0);
@@ -274,6 +290,7 @@ namespace Polyclinic
             PrintValuesTable(values, count);
         }
 
+        // видалити за номером
         static void RunRemoveValue(double[] values, ref int count)
         {
             if (count == 0)
@@ -288,6 +305,7 @@ namespace Polyclinic
             PrintValuesTable(values, count);
         }
 
+        // статистика
         static void RunShowStatistics(double[] values, int count)
         {
             PrintValuesTable(values, count);
@@ -303,11 +321,13 @@ namespace Polyclinic
             Console.WriteLine($"Найбільше значення: {maxVal:F2} (номер {maxNum})");
         }
 
+        // Спроба змінити параметр значимого типу int без ref
         static void TryChangeInt(int number)
         {
             number += 100;
         }
 
+        // Зміна елемента масиву посилального типу
         static void ChangeFirstArrayElement(double[] values, int count, double newFirst)
         {
             if (count > 0)
@@ -316,6 +336,7 @@ namespace Polyclinic
             }
         }
 
+        // Демонстрація різниці між передаванням значимого типу int і посилального типу double[]
         static void RunValueVsReferenceDemo()
         {
             int sampleInt = 25;
