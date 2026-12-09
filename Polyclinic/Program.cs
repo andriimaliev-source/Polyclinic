@@ -1,10 +1,25 @@
 ﻿using System;
+using System.Globalization;
 using System.Text;
 
 namespace Polyclinic
 {
     internal class Program
     {
+        const int Capacity = 100;
+
+        static int[] ticketIds = new int[Capacity];
+        static string[] ticketNumbers = new string[Capacity];
+        static string[] patientLastNames = new string[Capacity];
+        static int[] specialtyCodes = new int[Capacity];
+        static string[] cabinets = new string[Capacity];
+        static DateTime[] appointmentDates = new DateTime[Capacity];
+        static string[] appointmentTimes = new string[Capacity];
+        static bool[] patientArrived = new bool[Capacity];
+
+        static int count = 0;
+        static int nextId = 1;
+
         // Головний метод програми містить виклики методів
         static void Main(string[] args)
         {
@@ -350,6 +365,76 @@ namespace Polyclinic
 
             Console.WriteLine($"Після виклику: sampleInt = {sampleInt}, sampleArr[0] = {sampleArr[0]:F2}");
             Console.WriteLine("Пояснення: int передається копією (зміна всередині методу не виходить назовні), а масив передається посиланням (зміна елемента зберігається).");
+        }
+        static string ReadNonEmptyText(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    return input.Trim();
+                }
+                Console.WriteLine("Помилка: рядок не може бути порожнім.");
+            }
+        }
+
+        static DateTime ReadDate(string prompt)
+        {
+            string[] formats = { "dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd" };
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(input) &&
+                    DateTime.TryParseExact(input.Trim(), formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsed))
+                {
+                    return parsed.Date;
+                }
+                Console.WriteLine("Помилка: введіть коректну дату у форматі дд.мм.рррр.");
+            }
+        }
+
+        static string ReadTimeSlot(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(input) &&
+                    DateTime.TryParseExact(input.Trim(), "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime t))
+                {
+                    return t.ToString("HH:mm");
+                }
+                Console.WriteLine("Помилка: введіть час у форматі ГГ:ХХ (наприклад, 09:30).");
+            }
+        }
+
+        static bool ReadYesNo(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+                if (input != null)
+                {
+                    string norm = input.Trim().ToLowerInvariant();
+                    if (norm == "так" || norm == "т" || norm == "yes" || norm == "y") return true;
+                    if (norm == "ні" || norm == "н" || norm == "no" || norm == "n") return false;
+                }
+                Console.WriteLine("Помилка: введіть «так» або «ні».");
+            }
+        }
+
+        static int CountMissedAppointments(bool[] arrivedFlags, int currentCount)
+        {
+            int missed = 0;
+            for (int i = 0; i < currentCount; i++)
+            {
+                if (!arrivedFlags[i]) missed++;
+            }
+            return missed;
         }
     }
 }
