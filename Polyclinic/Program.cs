@@ -10,10 +10,24 @@ namespace Polyclinic
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding = Encoding.UTF8;
 
+            const int capacity = 100;
+            double[] appointmentsCosts = new double[capacity];
+            int count = 0;
+
             bool running = true;
             while (running)
             {
-                ShowMenu();
+                Console.WriteLine("=== Поліклініка ===");
+                Console.WriteLine("1 - довідка");
+                Console.WriteLine("2 - табулювання вартості прийому");
+                Console.WriteLine("3 - таблиця навантаження по днях");
+                Console.WriteLine("4 - додати значення");
+                Console.WriteLine("5 - видалити за номером");
+                Console.WriteLine("6 - показати статистику");
+                Console.WriteLine("7 - дослід значимого та посилального типів");
+                Console.WriteLine("0 - вихід");
+                Console.Write("Ваш вибір: ");
+
                 string choice = Console.ReadLine();
                 Console.WriteLine();
 
@@ -22,20 +36,14 @@ namespace Polyclinic
                     case "1": ShowAbout(); Pause(); break;
                     case "2": RunCostTable(); Pause(); break;
                     case "3": RunWorkloadTable(); Pause(); break;
+                    case "4": RunAddValue(appointmentsCosts, ref count); Pause(); break;
+                    case "5": RunRemoveValue(appointmentsCosts, ref count); Pause(); break;
+                    case "6": RunShowStatistics(appointmentsCosts, count); Pause(); break;
+                    case "7": RunValueVsReferenceDemo(); Pause(); break;
                     case "0": running = false; Console.WriteLine("До побачення."); break;
                     default: Console.WriteLine("Немає такого пункту. Спробуйте ще раз."); Pause(); break;
                 }
             }
-        }
-
-        static void ShowMenu()
-        {
-            Console.WriteLine("=== Поліклініка ===");
-            Console.WriteLine("1 - довідка");
-            Console.WriteLine("2 - табулювання вартості прийому");
-            Console.WriteLine("3 - таблиця навантаження по днях");
-            Console.WriteLine("0 - вихід");
-            Console.Write("Ваш вибір: ");
         }
 
         static void Pause()
@@ -252,6 +260,43 @@ namespace Polyclinic
 
             count--;
             values[count] = 0.0;
+        }
+
+        static void RunAddValue(double[] values, ref int count)
+        {
+            double val = ReadDouble("Введіть вартість прийому (грн, 0..100000): ", 0.0, 100000.0);
+            AddValue(values, ref count, val);
+            Console.WriteLine($"Лічильник у Main після додавання: {count}");
+            PrintValuesTable(values, count);
+        }
+
+        static void RunRemoveValue(double[] values, ref int count)
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Масив порожній — видаляти нічого.");
+                return;
+            }
+
+            PrintValuesTable(values, count);
+            int delNum = ReadInt($"Введіть номер елемента для видалення (1..{count}): ", 1, count);
+            RemoveAt(values, ref count, delNum);
+            PrintValuesTable(values, count);
+        }
+
+        static void RunShowStatistics(double[] values, int count)
+        {
+            PrintValuesTable(values, count);
+            Console.WriteLine();
+            if (count == 0)
+            {
+                Console.WriteLine("Статистика недоступна: масив порожній.");
+                return;
+            }
+
+            FindMaxValue(values, count, out double maxVal, out int maxNum);
+            Console.WriteLine($"Кількість елементів: {count}");
+            Console.WriteLine($"Найбільше значення: {maxVal:F2} (номер {maxNum})");
         }
 
         static void TryChangeInt(int number)
