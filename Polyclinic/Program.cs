@@ -436,5 +436,101 @@ namespace Polyclinic
             }
             return missed;
         }
+        static void AddAppointment()
+        {
+            if (count == Capacity)
+            {
+                Console.WriteLine("Сховище заповнене.");
+                return;
+            }
+
+            string number = ReadNonEmptyText("Номер талона: ");
+            string lastName = ReadNonEmptyText("Прізвище пацієнта: ");
+            int specialtyCode = ReadInt("Код спеціальності лікаря (1..50): ", 1, 50);
+            string cabinet = ReadNonEmptyText("Кабінет: ");
+            DateTime date = ReadDate("Дата прийому (дд.мм.рррр): ");
+            string time = ReadTimeSlot("Час прийому (ГГ:ХХ): ");
+            bool arrived = ReadYesNo("Чи прийшов пацієнт (так/ні): ");
+
+            ticketIds[count] = nextId;
+            ticketNumbers[count] = number;
+            patientLastNames[count] = lastName;
+            specialtyCodes[count] = specialtyCode;
+            cabinets[count] = cabinet;
+            appointmentDates[count] = date;
+            appointmentTimes[count] = time;
+            patientArrived[count] = arrived;
+
+            count++;
+            nextId++;
+
+            Console.WriteLine($"Додано талон №{ticketIds[count - 1]} ({ticketNumbers[count - 1]}).");
+        }
+
+        static void PrintAppointmentsTable()
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Записів поки немає.");
+                return;
+            }
+
+            Console.WriteLine($"{"ID",4} {"Талон",-10} {"Прізвище",-18} {"Спец.",6} {"Каб.",7} {"Дата",10} {"Час",5} {"Прийшов",8}");
+            Console.WriteLine(new string('-', 76));
+
+            for (int i = 0; i < count; i++)
+            {
+                string arrivedText = patientArrived[i] ? "так" : "ні";
+                Console.WriteLine(
+                    $"{ticketIds[i],4} " +
+                    $"{ticketNumbers[i],-10} " +
+                    $"{patientLastNames[i],-18} " +
+                    $"{specialtyCodes[i],6} " +
+                    $"{cabinets[i],7} " +
+                    $"{appointmentDates[i].ToString("dd.MM.yyyy"),10} " +
+                    $"{appointmentTimes[i],5} " +
+                    $"{arrivedText,8}");
+            }
+
+            int missedCount = CountMissedAppointments(patientArrived, count);
+            Console.WriteLine($"\nЗаписів: {count}.");
+            Console.WriteLine($"Кількість пропущених талонів: {missedCount}.");
+        }
+
+        static void SeedSampleAppointments()
+        {
+            string[] sampleNumbers = { "Т-101", "Т-102", "Т-103", "Т-104", "Т-105", "Т-106" };
+            string[] sampleNames = { "Коваленко", "Бондаренко", "Шевченко", "Ткаченко", "Мельник", "Кравченко" };
+            int[] sampleSpecs = { 1, 2, 1, 3, 4, 2 };
+            string[] sampleRooms = { "101", "204", "101", "305", "112", "204" };
+            string[] sampleDates = { "10.12.2026", "10.12.2026", "11.12.2026", "11.12.2026", "12.12.2026", "12.12.2026" };
+            string[] sampleTimes = { "09:00", "09:30", "10:15", "11:00", "14:00", "15:20" };
+            bool[] sampleArrived = { true, false, true, false, true, false };
+
+            int added = 0;
+            for (int i = 0; i < sampleNumbers.Length; i++)
+            {
+                if (count == Capacity)
+                {
+                    Console.WriteLine("Сховище заповнене.");
+                    break;
+                }
+
+                ticketIds[count] = nextId;
+                ticketNumbers[count] = sampleNumbers[i];
+                patientLastNames[count] = sampleNames[i];
+                specialtyCodes[count] = sampleSpecs[i];
+                cabinets[count] = sampleRooms[i];
+                appointmentDates[count] = DateTime.ParseExact(sampleDates[i], "dd.MM.yyyy", CultureInfo.InvariantCulture);
+                appointmentTimes[count] = sampleTimes[i];
+                patientArrived[count] = sampleArrived[i];
+
+                count++;
+                nextId++;
+                added++;
+            }
+
+            Console.WriteLine($"Додано тестових записів: {added}. Усього записів: {count}.");
+        }
     }
 }
