@@ -46,6 +46,9 @@ namespace Polyclinic
                     case "5": RunRemoveValue(appointmentsCosts, ref count); Pause(); break;
                     case "6": RunShowStatistics(appointmentsCosts, count); Pause(); break;
                     case "7": RunValueVsReferenceDemo(); Pause(); break;
+                    case "8": AddAppointment(); Pause(); break;
+                    case "9": PrintAppointmentsTable(); Pause(); break;
+                    case "10": SeedSampleAppointments(); Pause(); break;
                     case "0": running = false; Console.WriteLine("До побачення."); break;
                     default: Console.WriteLine("Немає такого пункту. Спробуйте ще раз."); Pause(); break;
                 }
@@ -63,6 +66,9 @@ namespace Polyclinic
             Console.WriteLine("5 - видалити за номером");
             Console.WriteLine("6 - показати статистику");
             Console.WriteLine("7 - дослід значимого та посилального типів");
+            Console.WriteLine("8 - додати запис");
+            Console.WriteLine("9 - показати всі записи");
+            Console.WriteLine("10 - заповнити тестовими записами");
             Console.WriteLine("0 - вихід");
             Console.Write("Ваш вибір: ");
         }
@@ -366,6 +372,7 @@ namespace Polyclinic
             Console.WriteLine($"Після виклику: sampleInt = {sampleInt}, sampleArr[0] = {sampleArr[0]:F2}");
             Console.WriteLine("Пояснення: int передається копією (зміна всередині методу не виходить назовні), а масив передається посиланням (зміна елемента зберігається).");
         }
+        // Зчитування непорожнього рядка з видаленням зайвих пробілів по краях
         static string ReadNonEmptyText(string prompt)
         {
             while (true)
@@ -380,6 +387,7 @@ namespace Polyclinic
             }
         }
 
+        // Зчитування та перевірка дати за заданими форматами з використанням інваріантної культури
         static DateTime ReadDate(string prompt)
         {
             string[] formats = { "dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd" };
@@ -396,6 +404,7 @@ namespace Polyclinic
             }
         }
 
+        // Зчитування та перевірка часу прийому у форматі ГГ:ХХ
         static string ReadTimeSlot(string prompt)
         {
             while (true)
@@ -411,6 +420,7 @@ namespace Polyclinic
             }
         }
 
+        // Зчитування булевої відповіді «так/ні» з приведенням до нижнього регістру
         static bool ReadYesNo(string prompt)
         {
             while (true)
@@ -427,6 +437,7 @@ namespace Polyclinic
             }
         }
 
+        // Підрахунок кількості пропущених талонів (arrivedFlags[i] == false) без виведення в консоль
         static int CountMissedAppointments(bool[] arrivedFlags, int currentCount)
         {
             int missed = 0;
@@ -436,6 +447,8 @@ namespace Polyclinic
             }
             return missed;
         }
+
+        // Додавання нового талона до лікаря в паралельні масиви з перевіркою місткості сховища
         static void AddAppointment()
         {
             if (count == Capacity)
@@ -444,6 +457,7 @@ namespace Polyclinic
                 return;
             }
 
+            // Спочатку збираємо всі значення в локальні змінні з перевіркою
             string number = ReadNonEmptyText("Номер талона: ");
             string lastName = ReadNonEmptyText("Прізвище пацієнта: ");
             int specialtyCode = ReadInt("Код спеціальності лікаря (1..50): ", 1, 50);
@@ -452,6 +466,7 @@ namespace Polyclinic
             string time = ReadTimeSlot("Час прийому (ГГ:ХХ): ");
             bool arrived = ReadYesNo("Чи прийшов пацієнт (так/ні): ");
 
+            // Записуємо дані в усі паралельні масиви під спільним індексом count
             ticketIds[count] = nextId;
             ticketNumbers[count] = number;
             patientLastNames[count] = lastName;
@@ -467,6 +482,7 @@ namespace Polyclinic
             Console.WriteLine($"Додано талон №{ticketIds[count - 1]} ({ticketNumbers[count - 1]}).");
         }
 
+        // Виведення всіх записів про талони таблицею та підсумкової кількості пропущених талонів
         static void PrintAppointmentsTable()
         {
             if (count == 0)
@@ -497,6 +513,7 @@ namespace Polyclinic
             Console.WriteLine($"Кількість пропущених талонів: {missedCount}.");
         }
 
+        // Заповнення сховища готовими тестовими записами (6 записів) без запитань користувачу
         static void SeedSampleAppointments()
         {
             string[] sampleNumbers = { "Т-101", "Т-102", "Т-103", "Т-104", "Т-105", "Т-106" };
